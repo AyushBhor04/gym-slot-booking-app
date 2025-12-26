@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API = import.meta.env.VITE_API_URL;
+
 function formatDate(date) {
   return date.toISOString().slice(0, 10);
 }
@@ -14,18 +16,14 @@ export default function App() {
 
   const [myBookings, setMyBookings] = useState([]);
 
-  // Load slots for selected date
   const loadSlots = async (date) => {
-    const res = await fetch(`http://localhost:5000/api/slots?date=${date}`);
+    const res = await fetch(`${API}/api/slots?date=${date}`);
     const data = await res.json();
     setSlots(data);
   };
 
-  // Load bookings for logged in user
   const loadMyBookings = async (username) => {
-    const res = await fetch(
-      `http://localhost:5000/api/my-bookings?user=${username}`
-    );
+    const res = await fetch(`${API}/api/my-bookings?user=${username}`);
     const data = await res.json();
     setMyBookings(data);
   };
@@ -35,6 +33,7 @@ export default function App() {
       loadSlots(selectedDate);
       loadMyBookings(user);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, selectedDate]);
 
   const login = () => {
@@ -57,7 +56,7 @@ export default function App() {
   const bookSlot = async (slotId) => {
     setMessage("");
 
-    const res = await fetch("http://localhost:5000/api/book", {
+    const res = await fetch(`${API}/api/book`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -76,12 +75,10 @@ export default function App() {
 
     setMessage(data.message);
 
-    // refresh both
     loadSlots(selectedDate);
     loadMyBookings(user);
   };
 
-  // ---------- LOGIN PAGE ----------
   if (!user) {
     return (
       <div style={{ padding: 20, fontFamily: "Arial" }}>
@@ -103,7 +100,6 @@ export default function App() {
     );
   }
 
-  // ---------- MAIN PAGE ----------
   return (
     <div style={{ padding: 20, fontFamily: "Arial", maxWidth: 900 }}>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -137,7 +133,6 @@ export default function App() {
       )}
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-        {/* SLOTS TABLE */}
         <div>
           <h3>Available Slots</h3>
           <table
@@ -183,7 +178,6 @@ export default function App() {
           </table>
         </div>
 
-        {/* MY BOOKINGS */}
         <div>
           <h3>My Bookings</h3>
 
@@ -208,7 +202,7 @@ export default function App() {
       </div>
 
       <p style={{ marginTop: 15, color: "gray" }}>
-        Bookings are now stored permanently in MongoDB Atlas ✅
+        Bookings are stored permanently in MongoDB Atlas ✅
       </p>
     </div>
   );
