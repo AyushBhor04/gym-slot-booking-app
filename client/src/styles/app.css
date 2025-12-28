@@ -1,0 +1,235 @@
+:root{
+  --bg0:#05070f;
+  --bg1:#0b1220;
+
+  --card: rgba(17, 26, 46, .85);
+  --border: rgba(255,255,255,.12);
+
+  --text:#ecf2ff;
+  --muted:#a9b4d0;
+
+  --primary:#4f7cff;
+  --secondary:#8b5cf6;
+  --accent:#22d3ee;
+
+  --success:#34d399;
+  --danger:#ff6b6b;
+
+  --shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(139,92,246,.35), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(34,211,238,.25), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+a{ color:inherit; }
+
+/* ✅ main container */
+.k-container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 22px 60px;
+}
+
+/* ✅ Step 5.2: navbar inner aligned container */
+.k-navInner{
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+
+/* cards */
+.k-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* typography */
+.k-title{
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+.k-sub{
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* layout helpers */
+.k-row{
+  display:flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.k-spacer{ flex: 1; }
+
+/* inputs */
+.k-input{
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  outline: none;
+}
+.k-input:focus{
+  border-color: rgba(34,211,238,.55);
+  box-shadow: 0 0 0 4px rgba(34,211,238,.12);
+}
+
+/* buttons */
+.k-btn{
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+.k-btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.k-btn-primary{
+  color: white;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  box-shadow: 0 10px 30px rgba(79,124,255,.25);
+}
+.k-btn-ghost{
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--text);
+}
+.k-btn-danger{
+  background: rgba(255,107,107,.16);
+  border: 1px solid rgba(255,107,107,.25);
+  color: #ffd4d4;
+}
+
+/* badges */
+.k-badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* alerts */
+.k-alert{
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  margin: 10px 0;
+}
+.k-alert-error{
+  background: rgba(255,107,107,.10);
+  border-color: rgba(255,107,107,.25);
+}
+.k-alert-success{
+  background: rgba(52,211,153,.10);
+  border-color: rgba(52,211,153,.25);
+}
+.k-alert-info{
+  background: rgba(34,211,238,.10);
+  border-color: rgba(34,211,238,.22);
+}
+
+/* tables */
+.k-table{
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.k-table th, .k-table td{
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  text-align: left;
+}
+.k-table th{
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.85);
+}
+.k-table tr:hover td{
+  background: rgba(255,255,255,.04);
+}
+
+/* grid */
+.k-grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 16px;
+}
+@media (max-width: 900px){
+  .k-grid{ grid-template-columns: 1fr; }
+}
+
+/* logo */
+.k-logo{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+/* Hero layout for Login/Signup */
+.k-hero{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px){
+  .k-hero{ grid-template-columns: 1fr; }
+}
+
+/* If your file is hero.jpeg, change hero.jpg -> hero.jpeg below */
+.k-heroImage{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  min-height: 360px;
+
+  background:
+    linear-gradient(135deg, rgba(139,92,246,.30), rgba(34,211,238,.18)),
+    url("/images/hero.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.k-heroOverlay{
+  height: 100%;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
